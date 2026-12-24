@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vela Spa — Calm. Clear. Reset.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500&family=Noto+Sans+Thai:wght@200;300;400;500&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', 'Noto Sans Thai', system-ui, sans-serif;
+      background: #ffffff;
+      color: #1a1a1a;
+      line-height: 1.6;
+      font-weight: 300;
+    }
+
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      z-index: 100;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    nav {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.2rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-weight: 300;
+      letter-spacing: 0.3em;
+      font-size: 1.1rem;
+      text-transform: uppercase;
+    }
+    .logo span {
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      display: block;
+      margin-top: 2px;
+      opacity: 0.7;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 2.5rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #1a1a1a;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      font-weight: 400;
+      transition: opacity 0.3s;
+    }
+    nav a:hover { opacity: 0.5; }
+
+    .lang-switch {
+      display: flex;
+      gap: 0.6rem;
+      font-size: 0.8rem;
+      letter-spacing: 0.05em;
+    }
+    .lang-switch button {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #888;
+      font-family: inherit;
+      font-size: 0.8rem;
+      padding: 0.2rem 0.4rem;
+    }
+    .lang-switch button.active {
+      color: #1a1a1a;
+      font-weight: 500;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8rem 2rem 4rem;
+      background: #fafafa;
+    }
+
+    .hero-content h1 {
+      font-weight: 200;
+      font-size: clamp(3.5rem, 8vw, 6.5rem);
+      letter-spacing: 0.25em;
+      margin-bottom: 1.5rem;
+      line-height: 1;
+    }
+
+    .hero-content p {
+      font-size: 1.15rem;
+      max-width: 520px;
+      margin: 0 auto 1.2rem;
+      font-weight: 300;
+      color: #444;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.9rem 2.2rem;
+      border: 1px solid #1a1a1a;
+      text-decoration: none;
+      color: #1a1a1a;
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      transition: all 0.3s;
+      margin-top: 1rem;
+    }
+    .btn:hover {
+      background: #1a1a1a;
+      color: #fff;
+    }
+
+    section { padding: 7rem 2rem; }
+    .container { max-width: 1100px; margin: 0 auto; }
+
+    h2 {
+      font-weight: 200;
+      font-size: 2.4rem;
+      letter-spacing: 0.15em;
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      max-width: 560px;
+      margin: 0 auto 4rem;
+      color: #555;
+      font-weight: 300;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+    }
+
+    .service-card {
+      border: 1px solid #eee;
+      padding: 2.5rem 2rem;
+      text-align: center;
+      transition: border-color 0.3s;
+    }
+    .service-card:hover { border-color: #ccc; }
+
+    .service-card h3 {
+      font-weight: 400;
+      font-size: 1.1rem;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.8rem;
+    }
+    .service-card p {
+      font-size: 0.9rem;
+      color: #555;
+      margin-bottom: 1.2rem;
+    }
+    .service-meta {
+      font-size: 0.8rem;
+      color: #888;
+      letter-spacing: 0.05em;
+    }
+
+    .about {
+      background: #f9f9f9;
+      text-align: center;
+    }
+    .about p {
+      max-width: 680px;
+      margin: 0 auto;
+      font-size: 1.05rem;
+      color: #333;
+    }
+
+    .booking { text-align: center; }
+
+    .therapist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .therapist-card { text-align: center; }
+    .therapist-photo {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: #f0f0f0;
+      margin: 0 auto 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #aaa;
+      font-size: 0.8rem;
+    }
+    .therapist-card h4 { font-weight: 400; margin-bottom: 0.3rem; }
+    .therapist-card p { font-size: 0.85rem; color: #666; }
+
+    footer {
+      padding: 3rem 2rem;
+      text-align: center;
+      border-top: 1px solid #f0f0f0;
+      font-size: 0.85rem;
+      color: #888;
+    }
+
+    @media (max-width: 768px) {
+      .nav-right { gap: 1.2rem; }
+      nav ul { gap: 1.2rem; }
+      .hero-content h1 { letter-spacing: 0.15em; }
+      section { padding: 5rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav>
+      <div class="logo">
+        VELA
+        <span>SPA</span>
+      </div>
+      <div class="nav-right">
+        <ul>
+          <li><a href="#home" data-i18n="nav_home">Home</a></li>
+          <li><a href="#services" data-i18n="nav_services">Services</a></li>
+          <li><a href="#booking" data-i18n="nav_book">Book</a></li>
+        </ul>
+        <div class="lang-switch">
+          <button class="active" data-lang="en">EN</button>
+          <button data-lang="th">ไทย</button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <h1>VELA</h1>
+      <p data-i18n="hero_tagline">Calm. Clear. Reset.</p>
+      <p data-i18n="hero_sub">A modern minimal space for those who need a quiet reset.</p>
+      <a href="#booking" class="btn" data-i18n="hero_btn">Book a Session</a>
+    </div>
+  </section>
+
+  <section class="about">
+    <div class="container">
+      <h2 data-i18n="about_title">About</h2>
+      <p data-i18n="about_text">Vela Spa is a modern minimal space designed for people who need a quiet reset. Simple, clean, and thoughtfully paced — so you can leave lighter than when you arrived.</p>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="container">
+      <h2 data-i18n="services_title">Services</h2>
+      <p class="section-subtitle" data-i18n="services_sub">Focused treatments in a calm environment. No excess, just what you need.</p>
+      <div class="services-grid">
+        <div class="service-card">
+          <h3 data-i18n="s1_name">Signature Massage</h3>
+          <p data-i18n="s1_desc">A tailored full-body session for complete wellbeing.</p>
+          <div class="service-meta" data-i18n="s1_meta">60–90 min · From $80</div>
+        </div>
+        <div class="service-card">
+          <h3 data-i18n="s2_name">Deep Tissue</h3>
+          <p data-i18n="s2_desc">Targeted pressure to release tension and restore mobility.</p>
+          <div class="service-meta" data-i18n="s2_meta">60–90 min · From $85</div>
+        </div>
+        <div class="service-card">
+          <h3 data-i18n="s3_name">Aromatherapy</h3>
+          <p data-i18n="s3_desc">Gentle strokes with carefully selected essential oils.</p>
+          <div class="service-meta" data-i18n="s3_meta">60 min · From $75</div>
+        </div>
+        <div class="service-card">
+          <h3 data-i18n="s4_name">Facial Reset</h3>
+          <p data-i18n="s4_desc">A clear, restorative facial for tired skin.</p>
+          <div class="service-meta" data-i18n="s4_meta">45–60 min · From $70</div>
+        </div>
+        <div class="service-card">
+          <h3 data-i18n="s5_name">Relaxation Massage</h3>
+          <p data-i18n="s5_desc">Slow, flowing techniques to ease stress and quiet the mind.</p>
+          <div class="service-meta" data-i18n="s5_meta">60–90 min · From $80</div>
+        </div>
+        <div class="service-card">
+          <h3 data-i18n="s6_name">Couples Session</h3>
+          <p data-i18n="s6_desc">Shared calm in a private suite.</p>
+          <div class="service-meta" data-i18n="s6_meta">90 min · From $160</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="booking" id="booking">
+    <div class="container">
+      <h2 data-i18n="book_title">Choose Your Therapist</h2>
+      <p class="section-subtitle" data-i18n="book_sub">Select a practitioner who matches your preference.</p>
+      <div class="therapist-grid">
+        <div class="therapist-card">
+          <div class="therapist-photo">Photo</div>
+          <h4>Maya</h4>
+          <p data-i18n="t1_spec">Signature & Relaxation</p>
+        </div>
+        <div class="therapist-card">
+          <div class="therapist-photo">Photo</div>
+          <h4>Lina</h4>
+          <p data-i18n="t2_spec">Deep Tissue & Sports</p>
+        </div>
+        <div class="therapist-card">
+          <div class="therapist-photo">Photo</div>
+          <h4>Aria</h4>
+          <p data-i18n="t3_spec">Aromatherapy & Facial</p>
+        </div>
+        <div class="therapist-card">
+          <div class="therapist-photo">Photo</div>
+          <h4>Sofia</h4>
+          <p data-i18n="t4_spec">All Treatments</p>
+        </div>
+      </div>
+      <div style="margin-top: 3rem;">
+        <a href="#" class="btn" data-i18n="book_btn">Continue to Booking</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>VELA SPA &nbsp;·&nbsp; Modern Minimal Premium</p>
+    <p style="margin-top: 0.5rem; font-size: 0.75rem;" data-i18n="footer_tag">Calm space. Clear mind. Simple care.</p>
+  </footer>
+
+  <script>
+    const translations = {
+      en: {
+        nav_home: "Home",
+        nav_services: "Services",
+        nav_book: "Book",
+        hero_tagline: "Calm. Clear. Reset.",
+        hero_sub: "A modern minimal space for those who need a quiet reset.",
+        hero_btn: "Book a Session",
+        about_title: "About",
+        about_text: "Vela Spa is a modern minimal space designed for people who need a quiet reset. Simple, clean, and thoughtfully paced — so you can leave lighter than when you arrived.",
+        services_title: "Services",
+        services_sub: "Focused treatments in a calm environment. No excess, just what you need.",
+        s1_name: "Signature Massage",
+        s1_desc: "A tailored full-body session for complete wellbeing.",
+        s1_meta: "60–90 min · From $80",
+        s2_name: "Deep Tissue",
+        s2_desc: "Targeted pressure to release tension and restore mobility.",
+        s2_meta: "60–90 min · From $85",
+        s3_name: "Aromatherapy",
+        s3_desc: "Gentle strokes with carefully selected essential oils.",
+        s3_meta: "60 min · From $75",
+        s4_name: "Facial Reset",
+        s4_desc: "A clear, restorative facial for tired skin.",
+        s4_meta: "45–60 min · From $70",
+        s5_name: "Relaxation Massage",
+        s5_desc: "Slow, flowing techniques to ease stress and quiet the mind.",
+        s5_meta: "60–90 min · From $80",
+        s6_name: "Couples Session",
+        s6_desc: "Shared calm in a private suite.",
+        s6_meta: "90 min · From $160",
+        book_title: "Choose Your Therapist",
+        book_sub: "Select a practitioner who matches your preference.",
+        t1_spec: "Signature & Relaxation",
+        t2_spec: "Deep Tissue & Sports",
+        t3_spec: "Aromatherapy & Facial",
+        t4_spec: "All Treatments",
+        book_btn: "Continue to Booking",
+        footer_tag: "Calm space. Clear mind. Simple care."
+      },
+      th: {
+        nav_home: "หน้าหลัก",
+        nav_services: "บริการ",
+        nav_book: "จอง",
+        hero_tagline: "สงบ ชัดเจน รีเซ็ต",
+        hero_sub: "พื้นที่มินิมอลพรีเมียมสำหรับคนที่ต้องการพักสั้น ๆ เพื่อเริ่มใหม่",
+        hero_btn: "จองคิว",
+        about_title: "เกี่ยวกับเรา",
+        about_text: "Vela Spa คือพื้นที่สงบแบบมินิมอลพรีเมียม สำหรับคนทำงานที่ต้องการรีเซ็ตตัวเองอย่างเรียบง่าย โดยไม่ต้องใช้เวลานาน",
+        services_title: "บริการ",
+        services_sub: "การดูแลที่เน้นความจำเป็น ในบรรยากาศที่สงบ ไม่มีสิ่งเกินจำเป็น",
+        s1_name: "Signature Massage",
+        s1_desc: "นวดทั้งตัวที่ปรับให้เหมาะกับคุณ เพื่อความผ่อนคลายอย่างสมบูรณ์",
+        s1_meta: "60–90 นาที · เริ่มต้น ฿2,800",
+        s2_name: "Deep Tissue",
+        s2_desc: "นวดลึกเพื่อคลายความตึงเครียดและฟื้นฟูการเคลื่อนไหว",
+        s2_meta: "60–90 นาที · เริ่มต้น ฿3,000",
+        s3_name: "Aromatherapy",
+        s3_desc: "นวดเบา ๆ ด้วยน้ำมันหอมระเหยที่คัดสรร",
+        s3_meta: "60 นาที · เริ่มต้น ฿2,600",
+        s4_name: "Facial Reset",
+        s4_desc: "ทรีตเมนต์ผิวหน้าเพื่อฟื้นฟูผิวที่เหนื่อยล้า",
+        s4_meta: "45–60 นาที · เริ่มต้น ฿2,400",
+        s5_name: "Relaxation Massage",
+        s5_desc: "เทคนิคการนวดช้า ๆ เพื่อคลายเครียดและสงบจิตใจ",
+        s5_meta: "60–90 นาที · เริ่มต้น ฿2,800",
+        s6_name: "Couples Session",
+        s6_desc: "ช่วงเวลาสงบร่วมกันในห้องส่วนตัว",
+        s6_meta: "90 นาที · เริ่มต้น ฿5,600",
+        book_title: "เลือกพนักงาน",
+        book_sub: "เลือกนักบำบัดที่ตรงกับความต้องการของคุณ",
+        t1_spec: "Signature & Relaxation",
+        t2_spec: "Deep Tissue & Sports",
+        t3_spec: "Aromatherapy & Facial",
+        t4_spec: "บริการทั้งหมด",
+        book_btn: "ดำเนินการจอง",
+        footer_tag: "พื้นที่สงบ จิตใจชัดเจน การดูแลที่เรียบง่าย"
+      }
+    };
+
+    function setLanguage(lang) {
+      document.documentElement.lang = lang;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[lang] && translations[lang][key]) {
+          el.textContent = translations[lang][key];
+        }
+      });
+      document.querySelectorAll('.lang-switch button').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === lang);
+      });
+      localStorage.setItem('vela-lang', lang);
+    }
+
+    document.querySelectorAll('.lang-switch button').forEach(btn => {
+      btn.addEventListener('click', () => setLanguage(btn.dataset.lang));
+    });
+
+    // Load saved language or default to English
+    const savedLang = localStorage.getItem('vela-lang') || 'en';
+    setLanguage(savedLang);
+  </script>
+
+</body>
+</html>
