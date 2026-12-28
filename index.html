@@ -1,0 +1,1566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vela Spa — Calm. Clear. Reset.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500&family=Noto+Sans+Thai:wght@200;300;400;500&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', 'Noto Sans Thai', system-ui, sans-serif;
+      background: #ffffff;
+      color: #1a1a1a;
+      line-height: 1.6;
+      font-weight: 300;
+    }
+
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      z-index: 100;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    nav {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.2rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-weight: 300;
+      letter-spacing: 0.3em;
+      font-size: 1.1rem;
+      text-transform: uppercase;
+    }
+    .logo span {
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      display: block;
+      margin-top: 2px;
+      opacity: 0.7;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 2.5rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #1a1a1a;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      font-weight: 400;
+      transition: opacity 0.3s;
+    }
+    nav a:hover { opacity: 0.5; }
+
+    .lang-switch {
+      display: flex;
+      gap: 0.6rem;
+      font-size: 0.8rem;
+      letter-spacing: 0.05em;
+    }
+    .lang-switch select {
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: 0.8rem;
+      color: #1a1a1a;
+      cursor: pointer;
+      padding: 0.2rem 0.4rem;
+      outline: none;
+    }
+
+    /* New Hero Design */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 8rem 4rem 4rem;
+      background: linear-gradient(90deg, rgba(250,245,235,0.92) 0%, rgba(250,245,235,0.7) 45%, rgba(250,245,235,0.2) 100%), url('hero.jpg') right center/cover no-repeat;
+      position: relative;
+    }
+    .hero-left {
+      max-width: 520px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #c9a87c;
+      color: #fff;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      padding: 6px 14px;
+      border-radius: 20px;
+      margin-bottom: 1.2rem;
+    }
+    .hero h1 {
+      font-weight: 300;
+      font-size: clamp(3rem, 6vw, 4.8rem);
+      letter-spacing: 0.04em;
+      line-height: 1.05;
+      color: #8b6f47;
+      margin-bottom: 0.8rem;
+    }
+    .hero .subtitle {
+      font-size: 1.15rem;
+      color: #555;
+      margin-bottom: 1.5rem;
+    }
+    .checklist {
+      list-style: none;
+      margin-bottom: 1.8rem;
+    }
+    .checklist li {
+      margin-bottom: 0.5rem;
+      font-size: 0.95rem;
+      color: #444;
+    }
+    .checklist li::before {
+      content: "✓ ";
+      color: #8b6f47;
+      font-weight: bold;
+    }
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .btn-dark, .btn-outline, .btn-check, .btn-submit {
+      transition: all 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-dark:hover, .btn-check:hover, .btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+    }
+    .btn-outline:hover {
+      transform: translateY(-2px);
+      background: #1a1a1a;
+      color: #fff;
+    }
+    .btn-dark:active, .btn-outline:active, .btn-check:active, .btn-submit:active {
+      transform: translateY(0);
+    }
+    .contact-line {
+      font-size: 0.9rem;
+      color: #555;
+      margin-bottom: 0.8rem;
+    }
+    .visitor-counter {
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      color: #666;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.9);
+      z-index: 400;
+      align-items: center;
+      justify-content: center;
+      cursor: zoom-out;
+    }
+    .lightbox.active { display: flex; }
+    .lightbox img {
+      max-width: 90%;
+      max-height: 90%;
+      object-fit: contain;
+      border-radius: 4px;
+    }
+
+    /* Sticky Availability Popup */
+    .availability-popup {
+      position: fixed;
+      right: 2rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 280px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.12);
+      padding: 1.4rem;
+      z-index: 200;
+      transition: all 0.3s;
+    }
+    html[dir="rtl"] .availability-popup {
+      right: auto;
+      left: 2rem;
+    }
+    .availability-popup h3 {
+      font-size: 1rem;
+      margin-bottom: 1rem;
+      font-weight: 500;
+    }
+    .availability-popup select,
+    .availability-popup input {
+      width: 100%;
+      padding: 0.7rem 0.8rem;
+      margin-bottom: 0.8rem;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.85rem;
+    }
+    .availability-popup .btn-check {
+      width: 100%;
+      background: #1a1a1a;
+      color: #fff;
+      border: none;
+      padding: 0.75rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+    }
+    .availability-popup .btn-check:hover {
+      opacity: 0.9;
+    }
+
+    /* Booking Modal */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 300;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-overlay.active {
+      display: flex;
+    }
+    .booking-modal {
+      background: #fff;
+      width: 90%;
+      max-width: 420px;
+      border-radius: 12px;
+      padding: 1.8rem;
+      position: relative;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .booking-modal h3 {
+      margin-bottom: 1rem;
+      font-size: 1.2rem;
+    }
+    .booking-modal label {
+      display: block;
+      font-size: 0.8rem;
+      margin-bottom: 0.3rem;
+      color: #555;
+    }
+    .booking-modal input,
+    .booking-modal select,
+    .booking-modal textarea {
+      width: 100%;
+      padding: 0.7rem;
+      margin-bottom: 0.9rem;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+    .booking-modal textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      background: none;
+      border: none;
+      font-size: 1.4rem;
+      cursor: pointer;
+      color: #888;
+    }
+    .btn-submit {
+      width: 100%;
+      background: #25D366;
+      color: #fff;
+      border: none;
+      padding: 0.85rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .btn-submit:hover {
+      opacity: 0.9;
+    }
+
+    @media (max-width: 1000px) {
+      .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 6rem 1.5rem 3rem;
+        background-position: center;
+      }
+      .hero-left { max-width: 100%; }
+      .hero-buttons { justify-content: center; }
+      .availability-popup {
+        position: static;
+        transform: none;
+        width: 100%;
+        max-width: 360px;
+        margin: 2rem auto 0;
+      }
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.9rem 2.2rem;
+      border: 1px solid #1a1a1a;
+      text-decoration: none;
+      color: #1a1a1a;
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      transition: all 0.3s;
+      margin-top: 1rem;
+      background: rgba(255,255,255,0.7);
+    }
+    .btn:hover {
+      background: #1a1a1a;
+      color: #fff;
+    }
+
+    section { padding: 7rem 2rem; }
+    .container { max-width: 1100px; margin: 0 auto; }
+
+    h2 {
+      font-weight: 200;
+      font-size: 2.4rem;
+      letter-spacing: 0.15em;
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      max-width: 560px;
+      margin: 0 auto 4rem;
+      color: #555;
+      font-weight: 300;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .service-card {
+      border: 1px solid #eee;
+      padding: 0;
+      text-align: left;
+      transition: border-color 0.3s;
+      background: #fff;
+      overflow: hidden;
+    }
+    .service-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      display: block;
+    }
+    .service-card .service-body {
+      padding: 1.6rem 1.6rem 1.8rem;
+    }
+    .service-card:hover { border-color: #ccc; }
+
+    .service-card h3 {
+      font-weight: 400;
+      font-size: 1.15rem;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.3rem;
+    }
+    .service-card .type {
+      font-size: 0.75rem;
+      color: #888;
+      letter-spacing: 0.05em;
+      margin-bottom: 1rem;
+    }
+    .service-card p {
+      font-size: 0.9rem;
+      color: #555;
+      margin-bottom: 1rem;
+    }
+    .service-meta {
+      font-size: 0.8rem;
+      color: #888;
+      letter-spacing: 0.04em;
+    }
+
+    .about {
+      background: #f9f9f9;
+      text-align: center;
+    }
+    .about p {
+      max-width: 680px;
+      margin: 0 auto;
+      font-size: 1.05rem;
+      color: #333;
+    }
+
+    /* Massage image section */
+    .massage-banner {
+      padding: 0;
+    }
+    .massage-banner img {
+      width: 100%;
+      height: 380px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .booking { text-align: center; }
+
+    .therapist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2.5rem;
+      margin-top: 3rem;
+    }
+
+    .therapist-card { text-align: center; }
+    .therapist-photo {
+      width: 180px;
+      height: 220px;
+      margin: 0 auto 1.2rem;
+      overflow: hidden;
+      border-radius: 4px;
+      position: relative;
+      cursor: pointer;
+    }
+    .therapist-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: absolute;
+      top: 0;
+      left: 0;
+      transition: opacity 0.4s ease;
+    }
+    .therapist-photo img.secondary {
+      opacity: 0;
+    }
+    .therapist-photo:hover img.primary {
+      opacity: 0;
+    }
+    .therapist-photo:hover img.secondary {
+      opacity: 1;
+    }
+    .therapist-card h4 { font-weight: 400; margin-bottom: 0.3rem; font-size: 1.1rem; }
+    .therapist-card p { font-size: 0.85rem; color: #666; }
+
+    footer {
+      padding: 3rem 2rem;
+      text-align: center;
+      border-top: 1px solid #f0f0f0;
+      font-size: 0.85rem;
+      color: #888;
+    }
+
+    @media (max-width: 768px) {
+      .nav-right { gap: 1.2rem; }
+      nav ul { gap: 1.2rem; }
+      .hero-content h1 { letter-spacing: 0.15em; }
+      section { padding: 5rem 1.5rem; }
+      .therapist-photo {
+        width: 140px;
+        height: auto;
+        position: static;
+      }
+      .therapist-photo img {
+        position: static;
+        opacity: 1 !important;
+        height: 160px;
+        margin-bottom: 6px;
+      }
+      .therapist-photo img.secondary {
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav>
+      <div class="logo">
+        VELA
+        <span>HOME SERVICES MASSAGE</span>
+      </div>
+      <div class="nav-right">
+        <ul>
+          <li><a href="#home">HOME</a></li>
+          <li><a href="#services">SERVICES</a></li>
+          <li><a href="#contact">CONTACT</a></li>
+        </ul>
+        <div class="lang-switch">
+          <select id="lang-select" aria-label="Language">
+            <option value="en">EN</option>
+            <option value="th">ไทย</option>
+            <option value="zh">中文</option>
+            <option value="ru">Русский</option>
+            <option value="he">עברית</option>
+            <option value="ar">العربية</option>
+            <option value="hi">हिन्दी</option>
+          </select>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="hero-left">
+      <div class="badge" data-i18n="hero_badge">★ PREMIUM IN-HOME & HOTEL WELLNESS SERVICE</div>
+      <h1 data-i18n="hero_title">HOME SERVICES<br>MASSAGE</h1>
+      <p class="subtitle" data-i18n="hero_subtitle">Professional Wellness Delivered Directly to Your Doorstep</p>
+      <ul class="checklist">
+        <li data-i18n="hero_check1">Certified Professional Therapists</li>
+        <li data-i18n="hero_check2">Traditional Thai, Deep Tissue & Aromatherapy</li>
+        <li data-i18n="hero_check3">Premium Massage Equipment & Linens Provided</li>
+        <li data-i18n="hero_check4">Delivered Directly to Your Luxury Residence or Hotel</li>
+      </ul>
+      <div class="hero-buttons">
+        <a href="#contact" class="btn-dark" data-i18n="hero_btn_book">BOOK AN APPOINTMENT</a>
+        <a href="#services" class="btn-outline" data-i18n="hero_btn_services">View Services</a>
+      </div>
+      <div class="visitor-counter" id="visitorCounter">
+        <span id="visitorCount">...</span> people have visited this page
+      </div>
+    </div>
+  </section>
+
+  <!-- Sticky Availability Popup -->
+  <div class="availability-popup">
+    <h3 data-i18n="avail_title">Check Availability</h3>
+    <select>
+      <option data-i18n="avail_select_service">Select Service</option>
+      <option>Thai Massage</option>
+      <option>Deep Tissue</option>
+      <option>Relaxing Massage</option>
+      <option>Swedish Massage</option>
+      <option>Couple Massage</option>
+    </select>
+    <input type="datetime-local" data-i18n-placeholder="avail_datetime" placeholder="Date & Time">
+    <select>
+      <option data-i18n="avail_location">Location</option>
+      <option>Hotel</option>
+      <option>Residence</option>
+      <option>Other</option>
+    </select>
+    <button class="btn-check" onclick="openBookingModal()" data-i18n="avail_btn">Check Availability</button>
+  </div>
+
+  <!-- Booking Modal -->
+  <div class="modal-overlay" id="bookingModal">
+    <div class="booking-modal">
+      <button class="modal-close" onclick="closeBookingModal()">&times;</button>
+      <h3>Book Your Session</h3>
+      <form id="bookingForm" onsubmit="submitBooking(event)">
+        <label>Your Name</label>
+        <input type="text" id="bName" required placeholder="Full name">
+
+        <label>Phone / WhatsApp</label>
+        <input type="tel" id="bPhone" required placeholder="08x-xxx-xxxx">
+
+        <label>Service</label>
+        <select id="bService" required>
+          <option value="">Select Service</option>
+          <option>Thai Massage</option>
+          <option>Deep Tissue Massage</option>
+          <option>Relaxing Massage</option>
+          <option>Swedish Massage</option>
+          <option>Couple Massage</option>
+        </select>
+
+        <label>Preferred Therapist</label>
+        <select id="bTherapist">
+          <option value="Any available">Any available therapist</option>
+          <option>Chani</option>
+          <option>Eama</option>
+          <option>Hana</option>
+          <option>Janes</option>
+          <option>Kitty</option>
+          <option>Lacky</option>
+        </select>
+
+        <label>Date & Time</label>
+        <input type="datetime-local" id="bDate" required>
+
+        <label>Location</label>
+        <select id="bLocation" required>
+          <option value="">Select Location</option>
+          <option>Hotel</option>
+          <option>Residence / Condo</option>
+          <option>Other</option>
+        </select>
+
+        <label>Additional Notes (optional)</label>
+        <textarea id="bNotes" placeholder="Any special requests..."></textarea>
+
+        <button type="submit" class="btn-submit">Send Booking via WhatsApp</button>
+      </form>
+    </div>
+  </div>
+
+  <section id="services">
+    <div class="container">
+      <h2 data-i18n="services_title">Services</h2>
+      <p class="section-subtitle" data-i18n="services_sub">Focused treatments in a calm environment. No excess, just what you need.</p>
+      <div class="services-grid">
+        <div class="service-card">
+          <img src="Services/Thai Massage.jpg" alt="Thai Massage">
+          <div class="service-body">
+            <h3 data-i18n="s1_name">Thai Massage</h3>
+            <div class="type" data-i18n="s1_type">Full Body Massage</div>
+            <p data-i18n="s1_desc">Focuses on traditional acupressure and assisted stretching to release full-body tension. Ideal for anyone sitting long hours or feeling stiff.</p>
+            <div class="service-meta" data-i18n="s1_meta">60–90 min</div>
+          </div>
+        </div>
+        <div class="service-card">
+          <img src="Services/Deep Tissue Massage.jpg" alt="Deep Tissue Massage">
+          <div class="service-body">
+            <h3 data-i18n="s2_name">Deep Tissue Massage</h3>
+            <div class="type" data-i18n="s2_type">Full Body Massage</div>
+            <p data-i18n="s2_desc">Uses firm pressure and targeted techniques to reach deep muscle layers and fascia with chronic tension. Ideal for heavy exercisers and long-standing pain.</p>
+            <div class="service-meta" data-i18n="s2_meta">60–90 min</div>
+          </div>
+        </div>
+        <div class="service-card">
+          <img src="Services/Relaxing Massage.jpg" alt="Relaxing Massage">
+          <div class="service-body">
+            <h3 data-i18n="s3_name">Relaxing Massage</h3>
+            <div class="type" data-i18n="s3_type">Full Body Massage</div>
+            <p data-i18n="s3_desc">Smooth, continuous strokes designed to calm the nervous system and ease stress. Perfect for sleep-deprived or highly stressed guests.</p>
+            <div class="service-meta" data-i18n="s3_meta">60–90 min</div>
+          </div>
+        </div>
+        <div class="service-card">
+          <img src="Services/Swedish Massage.jpg" alt="Swedish Massage">
+          <div class="service-body">
+            <h3 data-i18n="s4_name">Swedish Massage</h3>
+            <div class="type" data-i18n="s4_type">Full Body Massage</div>
+            <p data-i18n="s4_desc">Combines long gliding strokes, kneading, and rhythmic techniques to support healthy circulation and balanced recovery. Great for first-time oil massage guests.</p>
+            <div class="service-meta" data-i18n="s4_meta">60–90 min</div>
+          </div>
+        </div>
+        <div class="service-card">
+          <img src="Services/Couple Massage.jpg" alt="Couple Massage">
+          <div class="service-body">
+            <h3 data-i18n="s5_name">Couple Massage</h3>
+            <div class="type" data-i18n="s5_type">Full Body Massage</div>
+            <p data-i18n="s5_desc">Two therapists in your private space at the same time, with pressure tailored to each guest. Ideal for couples or close friends.</p>
+            <div class="service-meta" data-i18n="s5_meta">90 min</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="massage-banner">
+    <img src="massage.jpg" alt="Massage treatment">
+  </div>
+
+  <section class="booking" id="booking">
+    <div class="container">
+      <h2 data-i18n="book_title">Choose Your Therapist</h2>
+      <p class="section-subtitle" data-i18n="book_sub">Select a practitioner who matches your preference.</p>
+      <div class="therapist-grid">
+        <div class="therapist-card">
+          <div class="therapist-photo">
+            <img class="primary" src="Therapist/chani.jpg" alt="Chani">
+            <img class="secondary" src="Therapist/chani2.jpg" alt="Chani 2">
+          </div>
+          <h4>Chani</h4>
+          <p data-i18n="t1_spec">Deep Tissue & Swedish</p>
+        </div>
+        <div class="therapist-card">
+          <div class="therapist-photo">
+            <img class="primary" src="Therapist/eama.jpg" alt="Eama">
+            <img class="secondary" src="Therapist/eamma2.jpg" alt="Eama 2">
+          </div>
+          <h4>Eama</h4>
+          <p data-i18n="t2_spec">Relaxation & Aromatherapy</p>
+        </div>
+        <div class="therapist-card">
+          <div class="therapist-photo">
+            <img class="primary" src="Therapist/hana.jpg" alt="Hana">
+            <img class="secondary" src="Therapist/hana2.jpg" alt="Hana 2">
+          </div>
+          <h4>Hana</h4>
+          <p data-i18n="t3_spec">Thai & Hot Oil</p>
+        </div>
+        <div class="therapist-card">
+          <div class="therapist-photo">
+            <img class="primary" src="Therapist/janes.jpg" alt="Janes">
+            <img class="secondary" src="Therapist/janes2.jpg" alt="Janes 2">
+          </div>
+          <h4>Janes</h4>
+          <p data-i18n="t4_spec">All Treatments</p>
+        </div>
+        <div class="therapist-card">
+          <div class="therapist-photo">
+            <img class="primary" src="Therapist/kitty.jpg" alt="Kitty">
+            <img class="secondary" src="Therapist/ketty2.jpg" alt="Kitty 2">
+          </div>
+          <h4>Kitty</h4>
+          <p>Thai & Deep Tissue</p>
+        </div>
+        <div class="therapist-card">
+          <div class="therapist-photo">
+            <img class="primary" src="Therapist/lacky.jpg" alt="Lacky">
+            <img class="secondary" src="Therapist/lacky2.jpg" alt="Lacky 2">
+          </div>
+          <h4>Lacky</h4>
+          <p>Swedish & Relaxing</p>
+        </div>
+      </div>
+      <div style="margin-top: 3rem;">
+        <a href="#contact" class="btn" data-i18n="book_btn">Continue to Booking</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" style="background: #f9f9f9; text-align: center;">
+    <div class="container">
+      <h2 data-i18n="contact_title">Contact Us</h2>
+      <p class="section-subtitle" data-i18n="contact_sub">Book your session via Telegram or WhatsApp</p>
+      <div style="display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; margin-top: 1rem;">
+        <a href="https://t.me/velaspa" target="_blank" class="btn" style="background: #0088cc; color: #fff; border-color: #0088cc;">Telegram</a>
+        <a href="https://wa.me/66812345678" target="_blank" class="btn" style="background: #25D366; color: #fff; border-color: #25D366;">WhatsApp</a>
+      </div>
+      <p style="margin-top: 1.5rem; font-size: 0.9rem; color: #666;">Telegram: @velaspa &nbsp;|&nbsp; WhatsApp: +66 81 234 5678</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>VELA SPA &nbsp;·&nbsp; Modern Minimal Premium</p>
+    <p style="margin-top: 0.5rem; font-size: 0.75rem;" data-i18n="footer_tag">Calm space. Clear mind. Simple care.</p>
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <img id="lightboxImg" src="" alt="">
+  </div>
+
+  <script>
+    const translations = {
+      en: {
+        nav_home: "Home",
+        nav_services: "Services",
+        hero_badge: "★ PREMIUM IN-HOME & HOTEL WELLNESS SERVICE",
+        hero_title: "HOME SERVICES MASSAGE",
+        hero_subtitle: "Professional Wellness Delivered Directly to Your Doorstep",
+        hero_check1: "Certified Professional Therapists",
+        hero_check2: "Traditional Thai, Deep Tissue & Aromatherapy",
+        hero_check3: "Premium Massage Equipment & Linens Provided",
+        hero_check4: "Delivered Directly to Your Luxury Residence or Hotel",
+        hero_btn_book: "BOOK AN APPOINTMENT",
+        hero_btn_services: "View Services",
+        services_title: "Services",
+        services_sub: "Focused treatments in a calm environment.",
+        s1_name: "Thai Massage",
+        s1_type: "Full Body Massage",
+        s1_desc: "Focuses on traditional acupressure and assisted stretching to release full-body tension.",
+        s1_meta: "60–90 min",
+        s2_name: "Deep Tissue Massage",
+        s2_type: "Full Body Massage",
+        s2_desc: "Uses firm pressure and targeted techniques to reach deep muscle layers.",
+        s2_meta: "60–90 min",
+        s3_name: "Relaxing Massage",
+        s3_type: "Full Body Massage",
+        s3_desc: "Smooth, continuous strokes designed to calm the nervous system and ease stress.",
+        s3_meta: "60–90 min",
+        s4_name: "Swedish Massage",
+        s4_type: "Full Body Massage",
+        s4_desc: "Combines long gliding strokes and rhythmic techniques to support healthy circulation.",
+        s4_meta: "60–90 min",
+        s5_name: "Couple Massage",
+        s5_type: "Full Body Massage",
+        s5_desc: "Two therapists in your private space at the same time.",
+        s5_meta: "90 min",
+        book_title: "Choose Your Therapist",
+        book_sub: "Select a practitioner who matches your preference.",
+        t1_spec: "Deep Tissue & Swedish",
+        t2_spec: "Relaxation & Aromatherapy",
+        t3_spec: "Thai & Hot Oil",
+        t4_spec: "All Treatments",
+        book_btn: "Continue to Booking",
+        contact_title: "Contact Us",
+        contact_sub: "Book your session via Telegram or WhatsApp",
+        footer_tag: "Calm space. Clear mind. Simple care.",
+        avail_title: "Check Availability",
+        avail_select_service: "Select Service",
+        avail_datetime: "Date & Time",
+        avail_location: "Location",
+        avail_btn: "Check Availability"
+      },
+      th: {
+        nav_home: "หน้าแรก",
+        nav_services: "บริการ",
+        hero_badge: "★ บริการสุขภาพระดับพรีเมียมที่บ้านและโรงแรม",
+        hero_title: "บริการนวดถึงบ้าน",
+        hero_subtitle: "บริการสุขภาพมืออาชีพ ส่งตรงถึงหน้าบ้านคุณ",
+        hero_check1: "นักบำบัดมืออาชีพที่ได้รับการรับรอง",
+        hero_check2: "นวดไทยแบบดั้งเดิม นวดลึก และอโรมาเทอราพี",
+        hero_check3: "อุปกรณ์นวดและผ้าปูที่นอนระดับพรีเมียม",
+        hero_check4: "บริการส่งตรงถึงที่พักหรือโรงแรมของคุณ",
+        hero_btn_book: "จองคิว",
+        hero_btn_services: "ดูบริการ",
+        services_title: "บริการ",
+        services_sub: "การบำบัดที่เน้นในบรรยากาศสงบ",
+        s1_name: "นวดไทย",
+        s1_type: "นวดทั้งตัว",
+        s1_desc: "เน้นการกดจุดแบบดั้งเดิมและการยืดเหยียดเพื่อคลายความตึงเครียดทั้งตัว",
+        s1_meta: "60–90 นาที",
+        s2_name: "นวดลึก",
+        s2_type: "นวดทั้งตัว",
+        s2_desc: "ใช้แรงกดแน่นและเทคนิคเฉพาะจุดเพื่อเข้าถึงชั้นกล้ามเนื้อลึก",
+        s2_meta: "60–90 นาที",
+        s3_name: "นวดผ่อนคลาย",
+        s3_type: "นวดทั้งตัว",
+        s3_desc: "จังหวะนุ่มนวลเพื่อผ่อนคลายระบบประสาทและลดความเครียด",
+        s3_meta: "60–90 นาที",
+        s4_name: "นวดสวีดิช",
+        s4_type: "นวดทั้งตัว",
+        s4_desc: "การลูบยาวและจังหวะสม่ำเสมอเพื่อช่วยการไหลเวียน",
+        s4_meta: "60–90 นาที",
+        s5_name: "นวดคู่",
+        s5_type: "นวดทั้งตัว",
+        s5_desc: "นักบำบัดสองคนในพื้นที่ส่วนตัวของคุณพร้อมกัน",
+        s5_meta: "90 นาที",
+        book_title: "เลือกนักบำบัด",
+        book_sub: "เลือกผู้ให้บริการที่ตรงกับความต้องการของคุณ",
+        t1_spec: "นวดลึก & สวีดิช",
+        t2_spec: "ผ่อนคลาย & อโรมาเทอราพี",
+        t3_spec: "นวดไทย & ออยล์ร้อน",
+        t4_spec: "ทุกบริการ",
+        book_btn: "ดำเนินการจอง",
+        contact_title: "ติดต่อเรา",
+        contact_sub: "จองผ่าน Telegram หรือ WhatsApp",
+        footer_tag: "พื้นที่สงบ ใจใส ดูแลอย่างเรียบง่าย",
+        avail_title: "ตรวจสอบความพร้อม",
+        avail_select_service: "เลือกบริการ",
+        avail_datetime: "วันและเวลา",
+        avail_location: "สถานที่",
+        avail_btn: "ตรวจสอบความพร้อม"
+      },
+      zh: {
+        nav_home: "首页",
+        nav_services: "服务",
+        hero_badge: "★ 高端上门及酒店健康服务",
+        hero_title: "上门按摩服务",
+        hero_subtitle: "专业健康服务，直接送到您家门口",
+        hero_check1: "持证专业治疗师",
+        hero_check2: "传统泰式、深层组织及芳香疗法",
+        hero_check3: "提供高端按摩设备与床单",
+        hero_check4: "直接送到您的豪华住宅或酒店",
+        hero_btn_book: "预约",
+        hero_btn_services: "查看服务",
+        services_title: "服务",
+        services_sub: "在宁静环境中专注的护理",
+        s1_name: "泰式按摩",
+        s1_type: "全身按摩",
+        s1_desc: "专注于传统穴位按压和辅助拉伸，以缓解全身紧张",
+        s1_meta: "60–90 分钟",
+        s2_name: "深层组织按摩",
+        s2_type: "全身按摩",
+        s2_desc: "使用坚定压力和针对性技术深入肌肉层",
+        s2_meta: "60–90 分钟",
+        s3_name: "放松按摩",
+        s3_type: "全身按摩",
+        s3_desc: "流畅持续的手法，旨在平静神经系统并缓解压力",
+        s3_meta: "60–90 分钟",
+        s4_name: "瑞典式按摩",
+        s4_type: "全身按摩",
+        s4_desc: "结合长滑动手法和有节奏的技术以促进血液循环",
+        s4_meta: "60–90 分钟",
+        s5_name: "情侣按摩",
+        s5_type: "全身按摩",
+        s5_desc: "两位治疗师同时在您的私人空间提供服务",
+        s5_meta: "90 分钟",
+        book_title: "选择治疗师",
+        book_sub: "选择符合您偏好的治疗师",
+        t1_spec: "深层组织 & 瑞典式",
+        t2_spec: "放松 & 芳香疗法",
+        t3_spec: "泰式 & 热油",
+        t4_spec: "所有服务",
+        book_btn: "继续预约",
+        contact_title: "联系我们",
+        contact_sub: "通过 Telegram 或 WhatsApp 预约",
+        footer_tag: "宁静空间。清晰心智。简单关怀。",
+        avail_title: "检查可用性",
+        avail_select_service: "选择服务",
+        avail_datetime: "日期和时间",
+        avail_location: "地点",
+        avail_btn: "检查可用性"
+      },
+      ru: {
+        nav_home: "Главная",
+        nav_services: "Услуги",
+        hero_badge: "★ ПРЕМИУМ УСЛУГИ ЗДОРОВЬЯ НА ДОМ И В ОТЕЛЬ",
+        hero_title: "МАССАЖ НА ДОМ",
+        hero_subtitle: "Профессиональный уход доставлен прямо к вашей двери",
+        hero_check1: "Сертифицированные профессиональные терапевты",
+        hero_check2: "Традиционный тайский, глубокий и ароматерапия",
+        hero_check3: "Премиальное оборудование и бельё предоставляются",
+        hero_check4: "Доставка прямо в вашу резиденцию или отель",
+        hero_btn_book: "ЗАПИСАТЬСЯ",
+        hero_btn_services: "Смотреть услуги",
+        services_title: "Услуги",
+        services_sub: "Целенаправленные процедуры в спокойной обстановке",
+        s1_name: "Тайский массаж",
+        s1_type: "Массаж всего тела",
+        s1_desc: "Сосредоточен на традиционном точечном массаже и растяжке",
+        s1_meta: "60–90 мин",
+        s2_name: "Глубокий массаж",
+        s2_type: "Массаж всего тела",
+        s2_desc: "Использует сильное давление для глубоких слоёв мышц",
+        s2_meta: "60–90 мин",
+        s3_name: "Расслабляющий массаж",
+        s3_type: "Массаж всего тела",
+        s3_desc: "Плавные движения для успокоения нервной системы",
+        s3_meta: "60–90 мин",
+        s4_name: "Шведский массаж",
+        s4_type: "Массаж всего тела",
+        s4_desc: "Длинные скользящие движения для улучшения кровообращения",
+        s4_meta: "60–90 мин",
+        s5_name: "Массаж для пары",
+        s5_type: "Массаж всего тела",
+        s5_desc: "Два терапевта одновременно в вашем пространстве",
+        s5_meta: "90 мин",
+        book_title: "Выберите терапевта",
+        book_sub: "Выберите специалиста по вашему предпочтению",
+        t1_spec: "Глубокий & Шведский",
+        t2_spec: "Расслабление & Ароматерапия",
+        t3_spec: "Тайский & Горячее масло",
+        t4_spec: "Все процедуры",
+        book_btn: "Продолжить бронирование",
+        contact_title: "Связаться с нами",
+        contact_sub: "Забронируйте через Telegram или WhatsApp",
+        footer_tag: "Спокойное пространство. Ясный ум. Простая забота.",
+        avail_title: "Проверить доступность",
+        avail_select_service: "Выбрать услугу",
+        avail_datetime: "Дата и время",
+        avail_location: "Местоположение",
+        avail_btn: "Проверить доступность"
+      },
+      he: {
+        nav_home: "בית",
+        nav_services: "שירותים",
+        hero_badge: "★ שירותי בריאות פרימיום לבית ומלון",
+        hero_title: "עיסוי עד הבית",
+        hero_subtitle: "טיפול מקצועי מועבר ישירות לדלת שלך",
+        hero_check1: "מטפלים מקצועיים מוסמכים",
+        hero_check2: "עיסוי תאילנדי מסורתי, רקמות עמוקות וארומתרפיה",
+        hero_check3: "ציוד עיסוי ומצעים פרימיום מסופקים",
+        hero_check4: "מועבר ישירות לבית או למלון שלך",
+        hero_btn_book: "הזמן תור",
+        hero_btn_services: "צפה בשירותים",
+        services_title: "שירותים",
+        services_sub: "טיפולים ממוקדים בסביבה רגועה",
+        s1_name: "עיסוי תאילנדי",
+        s1_type: "עיסוי גוף מלא",
+        s1_desc: "מתמקד בלחיצות נקודות מסורתיות ומתיחות",
+        s1_meta: "60–90 דקות",
+        s2_name: "עיסוי רקמות עמוקות",
+        s2_type: "עיסוי גוף מלא",
+        s2_desc: "משתמש בלחץ חזק להגיע לשכבות שרירים עמוקות",
+        s2_meta: "60–90 דקות",
+        s3_name: "עיסוי מרגיע",
+        s3_type: "עיסוי גוף מלא",
+        s3_desc: "תנועות חלקות להרגעת מערכת העצבים",
+        s3_meta: "60–90 דקות",
+        s4_name: "עיסוי שוודי",
+        s4_type: "עיסוי גוף מלא",
+        s4_desc: "תנועות ארוכות לשיפור זרימת הדם",
+        s4_meta: "60–90 דקות",
+        s5_name: "עיסוי זוגי",
+        s5_type: "עיסוי גוף מלא",
+        s5_desc: "שני מטפלים בו זמנית במרחב הפרטי שלך",
+        s5_meta: "90 דקות",
+        book_title: "בחר מטפל",
+        book_sub: "בחר מטפל שמתאים להעדפות שלך",
+        t1_spec: "רקמות עמוקות & שוודי",
+        t2_spec: "הרגעה & ארומתרפיה",
+        t3_spec: "תאילנדי & שמן חם",
+        t4_spec: "כל הטיפולים",
+        book_btn: "המשך להזמנה",
+        contact_title: "צור קשר",
+        contact_sub: "הזמן דרך Telegram או WhatsApp",
+        footer_tag: "מרחב רגוע. נפש בהירה. טיפול פשוט.",
+        avail_title: "בדוק זמינות",
+        avail_select_service: "בחר שירות",
+        avail_datetime: "תאריך ושעה",
+        avail_location: "מיקום",
+        avail_btn: "בדוק זמינות"
+      },
+      ar: {
+        nav_home: "الرئيسية",
+        nav_services: "الخدمات",
+        hero_badge: "★ خدمة الصحة المتميزة في المنزل والفندق",
+        hero_title: "تدليك حتى المنزل",
+        hero_subtitle: "رعاية صحية احترافية تصل مباشرة إلى بابك",
+        hero_check1: "معالجون محترفون معتمدون",
+        hero_check2: "تدليك تايلاندي تقليدي وأنسجة عميقة وعلاج عطري",
+        hero_check3: "معدات تدليك وملاءات فاخرة متوفرة",
+        hero_check4: "يتم التوصيل مباشرة إلى منزلك أو فندقك",
+        hero_btn_book: "احجز موعداً",
+        hero_btn_services: "عرض الخدمات",
+        services_title: "الخدمات",
+        services_sub: "علاجات مركزة في بيئة هادئة",
+        s1_name: "تدليك تايلاندي",
+        s1_type: "تدليك كامل للجسم",
+        s1_desc: "يركز على الضغط التقليدي والتمدد",
+        s1_meta: "60–90 دقيقة",
+        s2_name: "تدليك الأنسجة العميقة",
+        s2_type: "تدليك كامل للجسم",
+        s2_desc: "يستخدم ضغطاً قوياً للوصول إلى طبقات العضلات العميقة",
+        s2_meta: "60–90 دقيقة",
+        s3_name: "تدليك مريح",
+        s3_type: "تدليك كامل للجسم",
+        s3_desc: "حركات سلسة لتهدئة الجهاز العصبي",
+        s3_meta: "60–90 دقيقة",
+        s4_name: "تدليك سويدي",
+        s4_type: "تدليك كامل للجسم",
+        s4_desc: "حركات انزلاقية طويلة لتحسين الدورة الدموية",
+        s4_meta: "60–90 دقيقة",
+        s5_name: "تدليك للأزواج",
+        s5_type: "تدليك كامل للجسم",
+        s5_desc: "معالجان في نفس الوقت في مساحتك الخاصة",
+        s5_meta: "90 دقيقة",
+        book_title: "اختر المعالج",
+        book_sub: "اختر المعالج الذي يناسب تفضيلاتك",
+        t1_spec: "أنسجة عميقة & سويدي",
+        t2_spec: "استرخاء & علاج عطري",
+        t3_spec: "تايلاندي & زيت ساخن",
+        t4_spec: "جميع العلاجات",
+        book_btn: "متابعة الحجز",
+        contact_title: "اتصل بنا",
+        contact_sub: "احجز عبر Telegram أو WhatsApp",
+        footer_tag: "مساحة هادئة. عقل صافٍ. رعاية بسيطة.",
+        avail_title: "تحقق من التوفر",
+        avail_select_service: "اختر الخدمة",
+        avail_datetime: "التاريخ والوقت",
+        avail_location: "الموقع",
+        avail_btn: "تحقق من التوفر"
+      },
+      hi: {
+        nav_home: "होम",
+        nav_services: "सेवाएँ",
+        hero_badge: "★ प्रीमियम होम और होटल वेलनेस सेवा",
+        hero_title: "होम सर्विस मसाज",
+        hero_subtitle: "पेशेवर वेलनेस सीधे आपके दरवाजे पर",
+        hero_check1: "प्रमाणित पेशेवर थेरेपिस्ट",
+        hero_check2: "पारंपरिक थाई, डीप टिश्यू और अरोमाथेरेपी",
+        hero_check3: "प्रीमियम मसाज उपकरण और लिनेन उपलब्ध",
+        hero_check4: "आपके लक्जरी निवास या होटल तक डिलीवर",
+        hero_btn_book: "अपॉइंटमेंट बुक करें",
+        hero_btn_services: "सेवाएँ देखें",
+        services_title: "सेवाएँ",
+        services_sub: "शांत वातावरण में केंद्रित उपचार",
+        s1_name: "थाई मसाज",
+        s1_type: "फुल बॉडी मसाज",
+        s1_desc: "पारंपरिक एक्यूप्रेशर और स्ट्रेचिंग पर ध्यान केंद्रित",
+        s1_meta: "60–90 मिनट",
+        s2_name: "डीप टिश्यू मसाज",
+        s2_type: "फुल बॉडी मसाज",
+        s2_desc: "गहरी मांसपेशियों तक पहुँचने के लिए मजबूत दबाव",
+        s2_meta: "60–90 मिनट",
+        s3_name: "रिलैक्सिंग मसाज",
+        s3_type: "फुल बॉडी मसाज",
+        s3_desc: "तंत्रिका तंत्र को शांत करने वाली चिकनी स्ट्रोक्स",
+        s3_meta: "60–90 मिनट",
+        s4_name: "स्वीडिश मसाज",
+        s4_type: "फुल बॉडी मसाज",
+        s4_desc: "रक्त परिसंचरण के लिए लंबी ग्लाइडिंग स्ट्रोक्स",
+        s4_meta: "60–90 मिनट",
+        s5_name: "कपल मसाज",
+        s5_type: "फुल बॉडी मसाज",
+        s5_desc: "आपके निजी स्थान में एक साथ दो थेरेपिस्ट",
+        s5_meta: "90 मिनट",
+        book_title: "अपना थेरेपिस्ट चुनें",
+        book_sub: "अपनी पसंद के अनुसार प्रैक्टिशनर चुनें",
+        t1_spec: "डीप टिश्यू & स्वीडिश",
+        t2_spec: "रिलैक्सेशन & अरोमाथेरेपी",
+        t3_spec: "थाई & हॉट ऑयल",
+        t4_spec: "सभी ट्रीटमेंट",
+        book_btn: "बुकिंग जारी रखें",
+        contact_title: "संपर्क करें",
+        contact_sub: "Telegram या WhatsApp के माध्यम से बुक करें",
+        footer_tag: "शांत स्थान। स्पष्ट मन। सरल देखभाल।",
+        avail_title: "उपलब्धता जांचें",
+        avail_select_service: "सेवा चुनें",
+        avail_datetime: "दिनांक और समय",
+        avail_location: "स्थान",
+        avail_btn: "उपलब्धता जांचें"
+      }
+    };
+
+    const rtlLangs = ['he', 'ar'];
+
+    function setLanguage(lang) {
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[lang] && translations[lang][key]) {
+          el.textContent = translations[lang][key];
+        }
+      });
+      document.documentElement.lang = lang;
+      document.documentElement.dir = rtlLangs.includes(lang) ? 'rtl' : 'ltr';
+      const select = document.getElementById('lang-select');
+      if (select) select.value = lang;
+    }
+
+    document.getElementById('lang-select').addEventListener('change', (e) => {
+      setLanguage(e.target.value);
+      localStorage.setItem('velaLang', e.target.value);
+    });
+
+    // Auto-detect language
+    (function() {
+      const saved = localStorage.getItem('velaLang');
+      if (saved && translations[saved]) {
+        setLanguage(saved);
+        return;
+      }
+      const browserLang = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
+      let detected = 'en';
+      if (browserLang.startsWith('th')) detected = 'th';
+      else if (browserLang.startsWith('zh')) detected = 'zh';
+      else if (browserLang.startsWith('ru')) detected = 'ru';
+      else if (browserLang.startsWith('he')) detected = 'he';
+      else if (browserLang.startsWith('ar')) detected = 'ar';
+      else if (browserLang.startsWith('hi')) detected = 'hi';
+      setLanguage(detected);
+    })();
+
+    // Lightbox
+    function openLightbox(src) {
+      const lb = document.getElementById('lightbox');
+      const img = document.getElementById('lightboxImg');
+      if (lb && img) {
+        img.src = src;
+        lb.classList.add('active');
+      }
+    }
+    function closeLightbox() {
+      const lb = document.getElementById('lightbox');
+      if (lb) lb.classList.remove('active');
+    }
+    document.querySelectorAll('.service-card img, .therapist-photo img').forEach(img => {
+      img.style.cursor = 'zoom-in';
+      img.addEventListener('click', function(e) {
+        e.stopPropagation();
+        openLightbox(this.src);
+      });
+    });
+  </script>
+        nav_home: "Home",
+        nav_services: "Services",
+        nav_book: "Book",
+        hero_tagline: "Calm. Clear. Reset.",
+        hero_sub: "A modern minimal space for those who need a quiet reset.",
+        hero_btn: "Book a Session",
+        about_title: "About",
+        about_text: "Vela Spa is a modern minimal space designed for people who need a quiet reset. Simple, clean, and thoughtfully paced — so you can leave lighter than when you arrived.",
+        services_title: "Services",
+        services_sub: "Focused treatments in a calm environment. No excess, just what you need.",
+        s1_name: "Thai Massage",
+        s1_type: "Full Body Massage",
+        s1_desc: "Focuses on traditional acupressure and assisted stretching to release full-body tension. Ideal for anyone sitting long hours or feeling stiff.",
+        s1_meta: "60–90 min",
+        s2_name: "Deep Tissue Massage",
+        s2_type: "Full Body Massage",
+        s2_desc: "Uses firm pressure and targeted techniques to reach deep muscle layers and fascia with chronic tension. Ideal for heavy exercisers and long-standing pain.",
+        s2_meta: "60–90 min",
+        s3_name: "Relaxing Massage",
+        s3_type: "Full Body Massage",
+        s3_desc: "Smooth, continuous strokes designed to calm the nervous system and ease stress. Perfect for sleep-deprived or highly stressed guests.",
+        s3_meta: "60–90 min",
+        s4_name: "Swedish Massage",
+        s4_type: "Full Body Massage",
+        s4_desc: "Combines long gliding strokes, kneading, and rhythmic techniques to support healthy circulation and balanced recovery. Great for first-time oil massage guests.",
+        s4_meta: "60–90 min",
+        s5_name: "Couple Massage",
+        s5_type: "Full Body Massage",
+        s5_desc: "Two therapists in your private space at the same time, with pressure tailored to each guest. Ideal for couples or close friends.",
+        s5_meta: "90 min",
+        s6_type: "Full Body Massage · Most Popular",
+        s6_desc: "Uses comfortably warmed therapeutic oil to deeply penetrate muscles, soothe nerve endings, and relieve pain. Our most sought-after treatment.",
+        s6_meta: "60–90 min",
+        book_title: "Choose Your Therapist",
+        book_sub: "Select a practitioner who matches your preference.",
+        t1_spec: "Deep Tissue & Swedish",
+        t2_spec: "Relaxation & Aromatherapy",
+        t3_spec: "Thai & Hot Oil",
+        t4_spec: "All Treatments",
+        book_btn: "Continue to Booking",
+        footer_tag: "Calm space. Clear mind. Simple care.",
+        contact_title: "Contact Us",
+        contact_sub: "Book your session via Telegram or WhatsApp"
+      },
+      th: {
+        nav_home: "หน้าแรก",
+        nav_services: "บริการ",
+        nav_book: "จอง",
+        hero_tagline: "สงบ. ชัดเจน. รีเซ็ต.",
+        hero_sub: "พื้นที่มินิมอลสมัยใหม่ สำหรับผู้ที่ต้องการรีเซ็ตอย่างเงียบสงบ",
+        hero_btn: "จองเซสชัน",
+        about_title: "เกี่ยวกับเรา",
+        about_text: "Vela Spa คือพื้นที่มินิมอลที่ออกแบบมาสำหรับผู้ที่ต้องการรีเซ็ตอย่างเงียบสงบ เรียบง่าย สะอาด และมีจังหวะที่คิดมาอย่างดี — เพื่อให้คุณออกไปเบาสบายกว่าตอนเข้ามา",
+        services_title: "บริการ",
+        services_sub: "การบำบัดที่เน้นในบรรยากาศสงบ ไม่มีสิ่งเกินจำเป็น แค่สิ่งที่คุณต้องการ",
+        s1_name: "นวดไทย",
+        s1_type: "นวดทั้งตัว",
+        s1_desc: "เน้นการกดจุดแบบดั้งเดิมและการยืดเหยียดเพื่อคลายความตึงเครียดทั้งตัว เหมาะสำหรับผู้ที่นั่งนานหรือรู้สึกตึง",
+        s1_meta: "60–90 นาที",
+        s2_name: "นวดลึก",
+        s2_type: "นวดทั้งตัว",
+        s2_desc: "ใช้แรงกดแน่นและเทคนิคเฉพาะจุดเพื่อเข้าถึงชั้นกล้ามเนื้อลึกและพังผืดที่มีความตึงเรื้อรัง",
+        s2_meta: "60–90 นาที",
+        s3_name: "นวดผ่อนคลาย",
+        s3_type: "นวดทั้งตัว",
+        s3_desc: "จังหวะการนวดที่นุ่มนวลต่อเนื่อง ออกแบบมาเพื่อสงบระบบประสาทและคลายความเครียด",
+        s3_meta: "60–90 นาที",
+        s4_name: "นวดสวีดิช",
+        s4_type: "นวดทั้งตัว",
+        s4_desc: "ผสมผสานการลูบยาว การนวดคลึง และจังหวะเพื่อสนับสนุนการไหลเวียนเลือดและการฟื้นตัว",
+        s4_meta: "60–90 นาที",
+        s5_name: "นวดคู่",
+        s5_type: "นวดทั้งตัว",
+        s5_desc: "นักบำบัดสองคนในพื้นที่ส่วนตัวของคุณพร้อมกัน แรงกดปรับตามความต้องการของแต่ละคน",
+        s5_meta: "90 นาที",
+        s6_name: "นวดน้ำมันร้อน",
+        s6_type: "นวดทั้งตัว · ยอดนิยม",
+        s6_desc: "ใช้น้ำมันบำบัดที่อุ่นพอดีเพื่อซึมลึกเข้ากล้ามเนื้อ บรรเทาปลายประสาท และคลายความเจ็บปวด",
+        s6_meta: "60–90 นาที",
+        book_title: "เลือกนักบำบัด",
+        book_sub: "เลือกผู้ปฏิบัติที่ตรงกับความชอบของคุณ",
+        t1_spec: "นวดลึก & สวีดิช",
+        t2_spec: "ผ่อนคลาย & อโรมาเธอราพี",
+        t3_spec: "ไทย & น้ำมันร้อน",
+        t4_spec: "ทุกบริการ",
+        book_btn: "ไปหน้าจอง",
+        footer_tag: "พื้นที่สงบ. จิตใจชัดเจน. การดูแลที่เรียบง่าย.",
+        contact_title: "ติดต่อเรา",
+        contact_sub: "จองเซสชันผ่าน Telegram หรือ WhatsApp"
+      },
+      zh: {
+        nav_home: "首页",
+        nav_services: "服务",
+        nav_book: "预订",
+        hero_tagline: "平静。清晰。重置。",
+        hero_sub: "为需要安静重置的人打造的现代极简空间。",
+        hero_btn: "预约疗程",
+        about_title: "关于我们",
+        about_text: "Vela Spa 是一个现代极简空间，专为需要安静重置的人设计。简单、干净、节奏恰到好处——让你离开时比来时更轻松。",
+        services_title: "服务",
+        services_sub: "在平静的环境中专注治疗。没有多余，只有你需要的。",
+        s1_name: "泰式按摩",
+        s1_type: "全身按摩",
+        s1_desc: "专注于传统穴位按压和辅助拉伸，以释放全身紧张。适合长时间坐着或感觉僵硬的人。",
+        s1_meta: "60–90 分钟",
+        s2_name: "深层组织按摩",
+        s2_type: "全身按摩",
+        s2_desc: "使用坚定的压力和针对性技术，触及深层肌肉层和慢性紧张的筋膜。",
+        s2_meta: "60–90 分钟",
+        s3_name: "放松按摩",
+        s3_type: "全身按摩",
+        s3_desc: "平滑、连续的手法，旨在平静神经系统并缓解压力。",
+        s3_meta: "60–90 分钟",
+        s4_name: "瑞典式按摩",
+        s4_type: "全身按摩",
+        s4_desc: "结合长滑行手法、揉捏和节奏性技术，以支持健康循环和平衡恢复。",
+        s4_meta: "60–90 分钟",
+        s5_name: "情侣按摩",
+        s5_type: "全身按摩",
+        s5_desc: "两名治疗师同时在您的私人空间，压力根据每位客人的需求调整。",
+        s5_meta: "90 分钟",
+        s6_name: "热油按摩",
+        s6_type: "全身按摩 · 最受欢迎",
+        s6_desc: "使用舒适温暖的治疗油深入渗透肌肉，舒缓神经末梢并缓解疼痛。",
+        s6_meta: "60–90 分钟",
+        book_title: "选择您的治疗师",
+        book_sub: "选择符合您偏好的从业者。",
+        t1_spec: "深层组织 & 瑞典式",
+        t2_spec: "放松 & 芳香疗法",
+        t3_spec: "泰式 & 热油",
+        t4_spec: "所有治疗",
+        book_btn: "继续预订",
+        footer_tag: "平静空间。清晰心灵。简单护理。",
+        contact_title: "联系我们",
+        contact_sub: "通过 Telegram 或 WhatsApp 预约疗程"
+      },
+      ru: {
+        nav_home: "Главная",
+        nav_services: "Услуги",
+        nav_book: "Запись",
+        hero_tagline: "Спокойствие. Ясность. Перезагрузка.",
+        hero_sub: "Современное минималистичное пространство для тех, кому нужна тихая перезагрузка.",
+        hero_btn: "Записаться на сеанс",
+        about_title: "О нас",
+        about_text: "Vela Spa — это современное минималистичное пространство, созданное для людей, которым нужна тихая перезагрузка. Простое, чистое и тщательно продуманное — чтобы вы уходили легче, чем пришли.",
+        services_title: "Услуги",
+        services_sub: "Сфокусированные процедуры в спокойной обстановке. Ничего лишнего, только то, что вам нужно.",
+        s1_name: "Тайский массаж",
+        s1_type: "Массаж всего тела",
+        s1_desc: "Сосредоточен на традиционном точечном массаже и вспомогательном растяжении для снятия напряжения всего тела. Идеально для тех, кто долго сидит или чувствует скованность.",
+        s1_meta: "60–90 мин",
+        s2_name: "Глубокий тканевый массаж",
+        s2_type: "Массаж всего тела",
+        s2_desc: "Использует сильное давление и целевые техники для достижения глубоких мышечных слоев и фасций с хроническим напряжением.",
+        s2_meta: "60–90 мин",
+        s3_name: "Расслабляющий массаж",
+        s3_type: "Массаж всего тела",
+        s3_desc: "Плавные, непрерывные движения, предназначенные для успокоения нервной системы и снятия стресса.",
+        s3_meta: "60–90 мин",
+        s4_name: "Шведский массаж",
+        s4_type: "Массаж всего тела",
+        s4_desc: "Сочетает длинные скользящие движения, разминание и ритмические техники для поддержки здорового кровообращения и сбалансированного восстановления.",
+        s4_meta: "60–90 мин",
+        s5_name: "Массаж для пары",
+        s5_type: "Массаж всего тела",
+        s5_desc: "Два терапевта в вашем личном пространстве одновременно, давление подстраивается под каждого гостя.",
+        s5_meta: "90 мин",
+        s6_name: "Массаж горячим маслом",
+        s6_type: "Массаж всего тела · Самый популярный",
+        s6_desc: "Использует комфортно тёплое терапевтическое масло для глубокого проникновения в мышцы, успокоения нервных окончаний и снятия боли.",
+        s6_meta: "60–90 мин",
+        book_title: "Выберите своего терапевта",
+        book_sub: "Выберите специалиста, который соответствует вашим предпочтениям.",
+        t1_spec: "Глубокий тканевый & Шведский",
+        t2_spec: "Расслабление & Ароматерапия",
+        t3_spec: "Тайский & Горячее масло",
+        t4_spec: "Все процедуры",
+        book_btn: "Продолжить запись",
+        footer_tag: "Спокойное пространство. Ясный ум. Простой уход.",
+        contact_title: "Свяжитесь с нами",
+        contact_sub: "Запишитесь на сеанс через Telegram или WhatsApp"
+      },
+      he: {
+        nav_home: "בית",
+        nav_services: "שירותים",
+        nav_book: "הזמנה",
+        hero_tagline: "רגוע. ברור. איפוס.",
+        hero_sub: "מרחב מינימליסטי מודרני לאלה שצריכים איפוס שקט.",
+        hero_btn: "הזמן סשן",
+        about_title: "אודות",
+        about_text: "Vela Spa הוא מרחב מינימליסטי מודרני שתוכנן עבור אנשים הזקוקים לאיפוס שקט. פשוט, נקי ומתוזמן בקפידה — כך שתעזבו קלים יותר משהגעתם.",
+        services_title: "שירותים",
+        services_sub: "טיפולים ממוקדים בסביבה רגועה. בלי עודף, רק מה שאתם צריכים.",
+        s1_name: "עיסוי תאילנדי",
+        s1_type: "עיסוי גוף מלא",
+        s1_desc: "מתמקד בלחיצה נקודתית מסורתית ומתיחות מסייעות לשחרור מתח בכל הגוף. אידיאלי למי שיושב שעות ארוכות או מרגיש נוקשות.",
+        s1_meta: "60–90 דקות",
+        s2_name: "עיסוי רקמות עמוקות",
+        s2_type: "עיסוי גוף מלא",
+        s2_desc: "משתמש בלחץ יציב וטכניקות ממוקדות כדי להגיע לשכבות שריר עמוקות ולפאסיה עם מתח כרוני.",
+        s2_meta: "60–90 דקות",
+        s3_name: "עיסוי מרגיע",
+        s3_type: "עיסוי גוף מלא",
+        s3_desc: "מכות חלקות ורציפות שנועדו להרגיע את מערכת העצבים ולהקל על לחץ.",
+        s3_meta: "60–90 דקות",
+        s4_name: "עיסוי שוודי",
+        s4_type: "עיסוי גוף מלא",
+        s4_desc: "משלב מכות החלקה ארוכות, לישה וטכניקות קצביות לתמיכה בזרימת דם בריאה והתאוששות מאוזנת.",
+        s4_meta: "60–90 דקות",
+        s5_name: "עיסוי זוגי",
+        s5_type: "עיסוי גוף מלא",
+        s5_desc: "שני מטפלים במרחב הפרטי שלכם בו זמנית, לחץ מותאם לכל אורח.",
+        s5_meta: "90 דקות",
+        s6_name: "עיסוי שמן חם",
+        s6_type: "עיסוי גוף מלא · הפופולרי ביותר",
+        s6_desc: "משתמש בשמן טיפולי מחומם בנוחות כדי לחדור עמוק לשרירים, להרגיע קצוות עצבים ולהקל על כאב.",
+        s6_meta: "60–90 דקות",
+        book_title: "בחרו את המטפל שלכם",
+        book_sub: "בחרו מטפל שמתאים להעדפות שלכם.",
+        t1_spec: "רקמות עמוקות & שוודי",
+        t2_spec: "הרגעה & ארומתרפיה",
+        t3_spec: "תאילנדי & שמן חם",
+        t4_spec: "כל הטיפולים",
+        book_btn: "המשך להזמנה",
+        footer_tag: "מרחב רגוע. נפש בהירה. טיפול פשוט.",
+        contact_title: "צור קשר",
+        contact_sub: "הזמן סשן דרך Telegram או WhatsApp"
+      },
+      ar: {
+        nav_home: "الرئيسية",
+        nav_services: "الخدمات",
+        nav_book: "حجز",
+        hero_tagline: "هادئ. واضح. إعادة تعيين.",
+        hero_sub: "مساحة حديثة بسيطة لأولئك الذين يحتاجون إلى إعادة تعيين هادئة.",
+        hero_btn: "احجز جلسة",
+        about_title: "من نحن",
+        about_text: "فيلا سبا هي مساحة حديثة بسيطة مصممة للأشخاص الذين يحتاجون إلى إعادة تعيين هادئة. بسيطة ونظيفة ومدروسة الإيقاع — حتى تغادر أخف مما أتيت.",
+        services_title: "الخدمات",
+        services_sub: "علاجات مركزة في بيئة هادئة. لا زيادة، فقط ما تحتاجه.",
+        s1_name: "تدليك تايلاندي",
+        s1_type: "تدليك الجسم كامل",
+        s1_desc: "يركز على الضغط على نقاط الوخز التقليدية والتمدد المساعد لتحرير التوتر في الجسم بالكامل. مثالي لمن يجلس لساعات طويلة أو يشعر بالتصلب.",
+        s1_meta: "60–90 دقيقة",
+        s2_name: "تدليك الأنسجة العميقة",
+        s2_type: "تدليك الجسم كامل",
+        s2_desc: "يستخدم ضغطًا ثابتًا وتقنيات مستهدفة للوصول إلى طبقات العضلات العميقة واللفافة ذات التوتر المزمن.",
+        s2_meta: "60–90 دقيقة",
+        s3_name: "تدليك مريح",
+        s3_type: "تدليك الجسم كامل",
+        s3_desc: "ضربات ناعمة ومستمرة مصممة لتهدئة الجهاز العصبي وتخفيف التوتر.",
+        s3_meta: "60–90 دقيقة",
+        s4_name: "تدليك سويدي",
+        s4_type: "تدليك الجسم كامل",
+        s4_desc: "يجمع بين الضربات الانزلاقية الطويلة والعجن والتقنيات الإيقاعية لدعم الدورة الدموية الصحية والتعافي المتوازن.",
+        s4_meta: "60–90 دقيقة",
+        s5_name: "تدليك الأزواج",
+        s5_type: "تدليك الجسم كامل",
+        s5_desc: "معالجان في مساحتك الخاصة في نفس الوقت، مع ضغط مخصص لكل ضيف.",
+        s5_meta: "90 دقيقة",
+        s6_name: "تدليك الزيت الساخن",
+        s6_type: "تدليك الجسم كامل · الأكثر شعبية",
+        s6_desc: "يستخدم زيتًا علاجيًا دافئًا بشكل مريح لاختراق العضلات بعمق وتهدئة نهايات الأعصاب وتخفيف الألم.",
+        s6_meta: "60–90 دقيقة",
+        book_title: "اختر معالجك",
+        book_sub: "اختر ممارسًا يتناسب مع تفضيلاتك.",
+        t1_spec: "الأنسجة العميقة & سويدي",
+        t2_spec: "استرخاء & العلاج بالروائح",
+        t3_spec: "تايلاندي & زيت ساخن",
+        t4_spec: "جميع العلاجات",
+        book_btn: "متابعة الحجز",
+        footer_tag: "مساحة هادئة. عقل واضح. رعاية بسيطة.",
+        contact_title: "اتصل بنا",
+        contact_sub: "احجز جلستك عبر Telegram أو WhatsApp"
+      },
+      hi: {
+        nav_home: "होम",
+        nav_services: "सेवाएँ",
+        nav_book: "बुक करें",
+        hero_tagline: "शांत। स्पष्ट। रीसेट।",
+        hero_sub: "उन लोगों के लिए एक आधुनिक न्यूनतम स्थान जिन्हें शांत रीसेट की आवश्यकता है।",
+        hero_btn: "सेशन बुक करें",
+        about_title: "हमारे बारे में",
+        about_text: "वेला स्पा एक आधुनिक न्यूनतम स्थान है जो उन लोगों के लिए डिज़ाइन किया गया है जिन्हें शांत रीसेट की आवश्यकता है। सरल, साफ और सोच-समझकर गति वाला — ताकि आप आने से हल्के होकर जा सकें।",
+        services_title: "सेवाएँ",
+        services_sub: "शांत वातावरण में केंद्रित उपचार। कोई अतिरिक्त नहीं, केवल वही जो आपको चाहिए।",
+        s1_name: "थाई मसाज",
+        s1_type: "पूर्ण शरीर मसाज",
+        s1_desc: "पारंपरिक एक्यूप्रेशर और सहायक स्ट्रेचिंग पर ध्यान केंद्रित करता है ताकि पूरे शरीर का तनाव मुक्त हो। लंबे समय तक बैठने या अकड़न महसूस करने वालों के लिए आदर्श।",
+        s1_meta: "60–90 मिनट",
+        s2_name: "डीप टिश्यू मसाज",
+        s2_type: "पूर्ण शरीर मसाज",
+        s2_desc: "मजबूत दबाव और लक्षित तकनीकों का उपयोग करता है ताकि गहरी मांसपेशियों की परतों और पुराने तनाव वाली फेशिया तक पहुँच सके।",
+        s2_meta: "60–90 मिनट",
+        s3_name: "रिलैक्सिंग मसाज",
+        s3_type: "पूर्ण शरीर मसाज",
+        s3_desc: "चिकनी, निरंतर स्ट्रोक्स जो तंत्रिका तंत्र को शांत करने और तनाव कम करने के लिए डिज़ाइन किए गए हैं।",
+        s3_meta: "60–90 मिनट",
+        s4_name: "स्वीडिश मसाज",
+        s4_type: "पूर्ण शरीर मसाज",
+        s4_desc: "लंबे ग्लाइडिंग स्ट्रोक्स, नीडिंग और लयबद्ध तकनीकों को जोड़ता है ताकि स्वस्थ परिसंचरण और संतुलित रिकवरी का समर्थन हो।",
+        s4_meta: "60–90 मिनट",
+        s5_name: "कपल मसाज",
+        s5_type: "पूर्ण शरीर मसाज",
+        s5_desc: "दो थेरेपिस्ट एक साथ आपके निजी स्थान में, प्रत्येक अतिथि के अनुसार दबाव समायोजित।",
+        s5_meta: "90 मिनट",
+        s6_name: "हॉट ऑयल मसाज",
+        s6_type: "पूर्ण शरीर मसाज · सबसे लोकप्रिय",
+        s6_desc: "आरामदायक गर्म चिकित्सीय तेल का उपयोग करता है ताकि मांसपेशियों में गहराई से प्रवेश कर सके, तंत्रिका अंत को शांत करे और दर्द से राहत दे।",
+        s6_meta: "60–90 मिनट",
+        book_title: "अपना थेरेपिस्ट चुनें",
+        book_sub: "ऐसे प्रैक्टिशनर चुनें जो आपकी पसंद से मेल खाता हो।",
+        t1_spec: "डीप टिश्यू & स्वीडिश",
+        t2_spec: "रिलैक्सेशन & अरोमाथेरेपी",
+        t3_spec: "थाई & हॉट ऑयल",
+        t4_spec: "सभी उपचार",
+        book_btn: "बुकिंग जारी रखें",
+        footer_tag: "शांत स्थान। स्पष्ट मन। सरल देखभाल।",
+        contact_title: "हमसे संपर्क करें",
+        contact_sub: "Telegram या WhatsApp के माध्यम से अपना सेशन बुक करें"
+      }
+    };
+
+    const rtlLangs = ['he', 'ar'];
+
+    function setLanguage(lang) {
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[lang] && translations[lang][key]) {
+          el.textContent = translations[lang][key];
+        }
+      });
+      document.documentElement.lang = lang;
+      document.documentElement.dir = rtlLangs.includes(lang) ? 'rtl' : 'ltr';
+      const select = document.getElementById('lang-select');
+      if (select) select.value = lang;
+    }
+
+    document.getElementById('lang-select').addEventListener('change', (e) => {
+      setLanguage(e.target.value);
+    });
+
+    // Default to English
+    setLanguage('en');
+  </script>
+  <script>
+    function openBookingModal() {
+      // Pre-fill from sticky form if possible
+      const stickyService = document.querySelector('.availability-popup select');
+      if (stickyService && stickyService.value && stickyService.value !== 'Select Service') {
+        document.getElementById('bService').value = stickyService.value;
+      }
+      document.getElementById('bookingModal').classList.add('active');
+    }
+    function closeBookingModal() {
+      document.getElementById('bookingModal').classList.remove('active');
+    }
+    function submitBooking(e) {
+      e.preventDefault();
+      const name = document.getElementById('bName').value;
+      const phone = document.getElementById('bPhone').value;
+      const service = document.getElementById('bService').value;
+      const therapist = document.getElementById('bTherapist').value;
+      const date = document.getElementById('bDate').value;
+      const location = document.getElementById('bLocation').value;
+      const notes = document.getElementById('bNotes').value;
+
+      const message = `Booking Request - Vela Spa%0A%0AName: ${encodeURIComponent(name)}%0APhone: ${encodeURIComponent(phone)}%0AService: ${encodeURIComponent(service)}%0ATherapist: ${encodeURIComponent(therapist)}%0ADate & Time: ${encodeURIComponent(date)}%0ALocation: ${encodeURIComponent(location)}%0ANotes: ${encodeURIComponent(notes || '-')}`;
+
+      // Change the number below to your real WhatsApp number (country code without +)
+      const whatsappNumber = '66812345678';
+      const url = `https://wa.me/${whatsappNumber}?text=${message}`;
+      window.open(url, '_blank');
+      closeBookingModal();
+    }
+    // Close modal when clicking outside
+    document.getElementById('bookingModal').addEventListener('click', function(e) {
+      if (e.target === this) closeBookingModal();
+    });
+  </script>
+</body>
+</html>
